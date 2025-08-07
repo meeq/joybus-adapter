@@ -1,0 +1,54 @@
+metadata:
+  title: N64 Controller to Gamecube Console Adapter
+
+options:
+  bgcolor: '#FFFFFF00'
+
+connectors:
+  N64:
+    type: Nintendo 64 Controller
+    subtype: female
+    image:
+      src: pinouts/n64-female.png
+      width: 200
+    pinlabels:
+      - 3.3V
+      - DATA
+      - GND
+
+  GCN:
+    type: GameCube Controller
+    subtype: male
+    image:
+      src: pinouts/gcn-male.png
+      width: 200
+    pinlabels:
+      - 5V
+      - DATA
+      - GND (3.3V)
+      - GND (5V)
+      - NC
+      - 3.3V
+      - SHIELD
+
+cables:
+  N64-EXT:
+    type: "Nintendo 64 Controller\nExtension Cable"
+    colors:
+      - RD
+      - WH
+      - BK
+    show_wirecount: false
+    show_wirenumbers: false
+    notes: "Wire colors may vary for third-party cables!"
+
+connections:
+  -
+    - N64: [1,2,3]
+    - N64-EXT: [1,2,3]
+    - GCN: [6,2,3]
+
+  -
+    - N64-EXT: 3
+    - GCN: 7
+
